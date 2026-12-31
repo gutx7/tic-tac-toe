@@ -24,8 +24,8 @@ function createPlayer (name ,sign) {
   return{name ,playerSign ,play};
 }
 
-const player1 = createPlayer('Player1' ,'X');
-const player2 = createPlayer('Player2' ,'O');
+const player1 = createPlayer('Player 1' ,'X');
+const player2 = createPlayer('Player 2' ,'O');
 
 const playGame = (() => {
   let round = 0;
@@ -58,6 +58,7 @@ const playGame = (() => {
     checkCols();
     checkRows();
     checkDiagonals();
+    if(round>8) checkForDraw();
   };
 
   const checkCols = () => {
@@ -99,6 +100,19 @@ const playGame = (() => {
         round = 0;
     }
   };
+
+  const checkForDraw = () => {
+    for (let i=0 ; i<3 ; i++) {
+      for (let j=0; j<3 ;j++){
+        if(gameBoard.gameBoardLayout[i][j]==='') {
+          return;
+        }
+      }
+    }
+    alert("It's a Tie!");
+    gameBoard.emptyBoard();
+    round = 0;
+  }
 
   return { playRound };
 })();
