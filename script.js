@@ -31,40 +31,34 @@ const playGame = (() => {
   let round = 0;
 
   const playRound = (row ,col) => {
+    if (gameBoard.gameBoardLayout[row][col]!=='') {
+      alert('Cell already occupied');
+      return;
+    }
     if(round % 2 === 0) {
-      if (gameBoard.gameBoardLayout[row][col]!=='') {
-        throw new Error ('Cell already occupied');
-        return;
-      } else {
         player1.play(row ,col);
         console.log(gameBoard.gameBoardLayout);
         round++;
         checkForWinner();
-      }
-    } else {
-      if (gameBoard.gameBoardLayout[row][col]!=='') {
-        throw new Error ('Cell already occupied');
-        return;
       } else {
-        player2.play(row ,col);
-        console.log(gameBoard.gameBoardLayout);
-        round++;
-        checkForWinner();
-      }
-    }
-  };
+          player2.play(row ,col);
+          console.log(gameBoard.gameBoardLayout);
+          round++;
+          checkForWinner();
+        }
+    };
 
   const checkForWinner = () => {
     checkCols();
     checkRows();
     checkDiagonals();
-    if(round>8) checkForDraw();
+    if(round===9) checkForDraw();
   };
 
   const checkCols = () => {
     for (let i=0 ; i<3 ; i++) {
-      if (gameBoard.gameBoardLayout[i][0] === gameBoard.gameBoardLayout[i][1] && gameBoard.gameBoardLayout[i][1] === gameBoard.gameBoardLayout[i][2] && gameBoard.gameBoardLayout[i][1]!=='') {
-        if (gameBoard.gameBoardLayout[i][0] === 'X') {
+      if (gameBoard.gameBoardLayout[0][i] === gameBoard.gameBoardLayout[1][i] && gameBoard.gameBoardLayout[1][i] === gameBoard.gameBoardLayout[2][i] && gameBoard.gameBoardLayout[1][i]!=='') {
+        if (gameBoard.gameBoardLayout[0][i] === 'X') {
           alert(`${player1.name} has won!`);
         } else {
           alert(`${player2.name} has won!`);
@@ -77,8 +71,8 @@ const playGame = (() => {
 
   const checkRows = () => {
     for (let i=0 ; i<3 ; i++) {
-      if (gameBoard.gameBoardLayout[0][i] === gameBoard.gameBoardLayout[1][i] && gameBoard.gameBoardLayout[1][i] === gameBoard.gameBoardLayout[2][i] && gameBoard.gameBoardLayout[1][i]!=='') {
-        if (gameBoard.gameBoardLayout[0][i] === 'X') {
+      if (gameBoard.gameBoardLayout[i][0] === gameBoard.gameBoardLayout[i][1] && gameBoard.gameBoardLayout[i][1] === gameBoard.gameBoardLayout[i][2] && gameBoard.gameBoardLayout[i][1]!=='') {
+        if (gameBoard.gameBoardLayout[i][0] === 'X') {
           alert(`${player1.name} has won!`);
         } else {
           alert(`${player2.name} has won!`);
