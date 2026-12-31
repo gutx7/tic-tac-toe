@@ -5,16 +5,31 @@ const gameBoard = (() => {
     ['','',''],
   ]
 
-  const player1 = (row ,col) => {
+  const playPlayer1 = (row ,col) => {
     gameBoardLayout[row][col] = 'X';
   }
 
-  const player2 = (row ,col) => {
+  const playPlayer2 = (row ,col) => {
     gameBoardLayout[row][col] = 'O';
   }
 
-  const getGameBoardState = () => console.log(gameBoardLayout);
+  const getGameBoardState = () => gameBoardLayout;
 
-  return {player1 ,player2 ,getGameBoardState}
+  return { playPlayer1 ,playPlayer2 ,getGameBoardState };
 })();
 
+const playGame = (() => {
+  let round = 0;
+
+  const playRound = (row ,col) => {
+    if(round % 2 === 0) {
+      gameBoard.playPlayer1(row ,col)
+      round++;
+    } else {
+      gameBoard.playPlayer2(row ,col);
+      round++;
+    }
+  };
+
+  return { playRound };
+})();
