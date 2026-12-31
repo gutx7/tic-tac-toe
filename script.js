@@ -25,20 +25,25 @@ const playGame = (() => {
 
   const playRound = (row ,col) => {
     if(round % 2 === 0) {
-      player1.play(row ,col)
-      console.log(gameBoard.gameBoardLayout);
-      round++;
+      if (gameBoard.gameBoardLayout[row][col]!=='') {
+        throw new Error ('Cell already occupied');
+        return;
+      } else {
+        player1.play(row ,col)
+        console.log(gameBoard.gameBoardLayout);
+        round++;
+      }
     } else {
-      player2.play(row ,col)
-      console.log(gameBoard.gameBoardLayout);
-      round++;
+      if (gameBoard.gameBoardLayout[row][col]!=='') {
+        throw new Error ('Cell already occupied');
+        return;
+      } else {
+        player2.play(row ,col)
+        console.log(gameBoard.gameBoardLayout);
+        round++;
+      }
     }
   };
 
   return { playRound };
 })();
-
-//playGame.playRound(0,0);
-//playGame.playRound(0,1);
-//playGame.playRound(2,2);
-//playGame.playRound(1,1);
