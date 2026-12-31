@@ -3,7 +3,14 @@ const gameBoard = {
     ['','',''],
     ['','',''],
     ['','',''],
-  ]
+  ],
+
+  emptyBoard() {
+    this.gameBoardLayout = [
+      ['','',''],
+      ['','',''],
+      ['','',''],
+    ]}
 }
 
 function createPlayer (name ,sign) {
@@ -29,19 +36,67 @@ const playGame = (() => {
         throw new Error ('Cell already occupied');
         return;
       } else {
-        player1.play(row ,col)
+        player1.play(row ,col);
         console.log(gameBoard.gameBoardLayout);
         round++;
+        checkForWinner();
       }
     } else {
       if (gameBoard.gameBoardLayout[row][col]!=='') {
         throw new Error ('Cell already occupied');
         return;
       } else {
-        player2.play(row ,col)
+        player2.play(row ,col);
         console.log(gameBoard.gameBoardLayout);
         round++;
+        checkForWinner();
       }
+    }
+  };
+
+  const checkForWinner = () => {
+    checkCols();
+    checkRows();
+    checkDiagonals();
+  };
+
+  const checkCols = () => {
+    for (let i=0 ; i<3 ; i++) {
+      if (gameBoard.gameBoardLayout[i][0] === gameBoard.gameBoardLayout[i][1] && gameBoard.gameBoardLayout[i][1] === gameBoard.gameBoardLayout[i][2] && gameBoard.gameBoardLayout[i][1]!=='') {
+        if (gameBoard.gameBoardLayout[i][0] === 'X') {
+          alert(`${player1.name} has won!`);
+        } else {
+          alert(`${player2.name} has won!`);
+        }
+        gameBoard.emptyBoard();
+        round = 0;
+      }
+    }
+  };
+
+  const checkRows = () => {
+    for (let i=0 ; i<3 ; i++) {
+      if (gameBoard.gameBoardLayout[0][i] === gameBoard.gameBoardLayout[1][i] && gameBoard.gameBoardLayout[1][i] === gameBoard.gameBoardLayout[2][i] && gameBoard.gameBoardLayout[1][i]!=='') {
+        if (gameBoard.gameBoardLayout[0][i] === 'X') {
+          alert(`${player1.name} has won!`);
+        } else {
+          alert(`${player2.name} has won!`);
+        }
+        gameBoard.emptyBoard();
+        round = 0;
+      }
+    }
+  };
+
+  const checkDiagonals = () => {
+    if (gameBoard.gameBoardLayout[0][0] === gameBoard.gameBoardLayout[1][1] && gameBoard.gameBoardLayout[1][1] === gameBoard.gameBoardLayout[2][2] && gameBoard.gameBoardLayout[1][1]!==''|| gameBoard.gameBoardLayout[0][2] === gameBoard.gameBoardLayout[1][1] && gameBoard.gameBoardLayout[1][1] === gameBoard.gameBoardLayout[2][0] && gameBoard.gameBoardLayout[1][1]!=='') {
+      if (gameBoard.gameBoardLayout[1][1] === 'X') {
+          alert(`${player1.name} has won!`);
+        } else {
+          alert(`${player2.name} has won!`);
+        }
+        gameBoard.emptyBoard();
+        round = 0;
     }
   };
 
