@@ -28,6 +28,10 @@ main {
   flex-direction: column;
 }
 
+.start-game-btn {
+  height: 50px;
+}
+
 .game-container {
   width: 380px;
   height: 380px;

@@ -30,6 +30,10 @@ const player2 = createPlayer('Player 2' ,'O');
 const playGame = (() => {
   let round = 0;
 
+  const resetRound = () => {
+    round = 0;
+  };
+
   const playRound = (row ,col) => {
     if (gameBoard.gameBoardLayout[row][col]!=='') {
       alert('Cell already occupied');
@@ -64,7 +68,7 @@ const playGame = (() => {
           alert(`${player2.name} has won!`);
         }
         gameBoard.emptyBoard();
-        round = 0;
+        resetRound();
       }
     }
   };
@@ -78,7 +82,7 @@ const playGame = (() => {
           alert(`${player2.name} has won!`);
         }
         gameBoard.emptyBoard();
-        round = 0;
+        resetRound();
       }
     }
   };
@@ -91,7 +95,7 @@ const playGame = (() => {
           alert(`${player2.name} has won!`);
         }
         gameBoard.emptyBoard();
-        round = 0;
+        resetRound();
     }
   };
 
@@ -105,14 +109,21 @@ const playGame = (() => {
     }
     alert("It's a Tie!");
     gameBoard.emptyBoard();
-    round = 0;
+    resetRound();
   }
 
-  return { playRound };
+  return { playRound ,resetRound};
 })();
 
 const display = (() => {
-  const gameContainer = document.querySelector(".game-container");
+  const gameContainer = document.querySelector('.game-container');
+  const startGameBtn = document.querySelector('.start-game-btn');
+
+  startGameBtn.addEventListener('click',() => {
+    playGame.resetRound();
+    gameBoard.emptyBoard();
+    renderDisplay();
+  })
 
   const renderDisplay = () => {
     gameContainer.replaceChildren();
@@ -131,5 +142,3 @@ const display = (() => {
 
   return { renderDisplay };
 })();
-
-display.renderDisplay();
