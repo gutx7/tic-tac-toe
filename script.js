@@ -38,11 +38,13 @@ const playGame = (() => {
     if(round % 2 === 0) {
         player1.play(row ,col);
         console.log(gameBoard.gameBoardLayout);
+        display.renderDisplay();
         round++;
         checkForWinner();
       } else {
           player2.play(row ,col);
           console.log(gameBoard.gameBoardLayout);
+          display.renderDisplay();
           round++;
           checkForWinner();
         }
@@ -109,4 +111,22 @@ const playGame = (() => {
   }
 
   return { playRound };
+})();
+
+const display = (() => {
+  const gameContainer = document.querySelector(".game-container");
+
+  const renderDisplay = () => {
+    gameContainer.replaceChildren();
+    for (let i=0 ; i<3 ; i++) {
+      for (let j=0; j<3 ;j++){
+        const cellContainer = document.createElement('div');
+        cellContainer.className = 'cell-container';
+        cellContainer.textContent = `${gameBoard.gameBoardLayout[i][j]}`;
+        gameContainer.append(cellContainer);
+      }
+    }
+  }
+
+  return { renderDisplay };
 })();
