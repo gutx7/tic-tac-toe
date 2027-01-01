@@ -27,6 +27,8 @@ function createPlayer (name ,sign) {
 const player1 = createPlayer('Player 1' ,'X');
 const player2 = createPlayer('Player 2' ,'O');
 
+const announcement = document.querySelector('.announcement');
+
 const playGame = (() => {
   let round = 0;
 
@@ -41,11 +43,13 @@ const playGame = (() => {
     }
     if(round % 2 === 0) {
         player1.play(row ,col);
+        announcement.textContent = `${player2.name}'s turn`;
         display.renderDisplay();
         round++;
         checkForWinner();
       } else {
           player2.play(row ,col);
+          announcement.textContent = `${player1.name}'s turn`;
           display.renderDisplay();
           round++;
           checkForWinner();
@@ -63,9 +67,9 @@ const playGame = (() => {
     for (let i=0 ; i<3 ; i++) {
       if (gameBoard.gameBoardLayout[0][i] === gameBoard.gameBoardLayout[1][i] && gameBoard.gameBoardLayout[1][i] === gameBoard.gameBoardLayout[2][i] && gameBoard.gameBoardLayout[1][i]!=='') {
         if (gameBoard.gameBoardLayout[0][i] === 'X') {
-          alert(`${player1.name} has won!`);
+          announcement.textContent = `${player1.name} has won!`;
         } else {
-          alert(`${player2.name} has won!`);
+          announcement.textContent = `${player2.name} has won!`;
         }
         gameBoard.emptyBoard();
         resetRound();
@@ -77,9 +81,9 @@ const playGame = (() => {
     for (let i=0 ; i<3 ; i++) {
       if (gameBoard.gameBoardLayout[i][0] === gameBoard.gameBoardLayout[i][1] && gameBoard.gameBoardLayout[i][1] === gameBoard.gameBoardLayout[i][2] && gameBoard.gameBoardLayout[i][1]!=='') {
         if (gameBoard.gameBoardLayout[i][0] === 'X') {
-          alert(`${player1.name} has won!`);
+          announcement.textContent = `${player1.name} has won!`;
         } else {
-          alert(`${player2.name} has won!`);
+          announcement.textContent = `${player2.name} has won!`;
         }
         gameBoard.emptyBoard();
         resetRound();
@@ -90,12 +94,12 @@ const playGame = (() => {
   const checkDiagonals = () => {
     if (gameBoard.gameBoardLayout[0][0] === gameBoard.gameBoardLayout[1][1] && gameBoard.gameBoardLayout[1][1] === gameBoard.gameBoardLayout[2][2] && gameBoard.gameBoardLayout[1][1]!==''|| gameBoard.gameBoardLayout[0][2] === gameBoard.gameBoardLayout[1][1] && gameBoard.gameBoardLayout[1][1] === gameBoard.gameBoardLayout[2][0] && gameBoard.gameBoardLayout[1][1]!=='') {
       if (gameBoard.gameBoardLayout[1][1] === 'X') {
-          alert(`${player1.name} has won!`);
-        } else {
-          alert(`${player2.name} has won!`);
-        }
-        gameBoard.emptyBoard();
-        resetRound();
+        announcement.textContent = `${player1.name} has won!`;
+      } else {
+        announcement.textContent = `${player2.name} has won!`
+      }
+      gameBoard.emptyBoard();
+      resetRound();
     }
   };
 
@@ -107,12 +111,12 @@ const playGame = (() => {
         }
       }
     }
-    alert("It's a Tie!");
+    announcement.textContent = "It's a Tie!";
     gameBoard.emptyBoard();
     resetRound();
   }
 
-  return { playRound ,resetRound};
+  return { playRound ,resetRound };
 })();
 
 const display = (() => {
@@ -120,6 +124,8 @@ const display = (() => {
   const startGameBtn = document.querySelector('.start-game-btn');
 
   startGameBtn.addEventListener('click',() => {
+    startGameBtn.textContent = 'Restart Game';
+    announcement.textContent = `${player1.name}'s turn`
     playGame.resetRound();
     gameBoard.emptyBoard();
     renderDisplay();
@@ -132,13 +138,12 @@ const display = (() => {
         const cellContainer = document.createElement('div');
         cellContainer.className = 'cell-container';
         cellContainer.textContent = `${gameBoard.gameBoardLayout[i][j]}`;
-        cellContainer.addEventListener('click', () => {
-          playGame.playRound(i,j);
-        });
+        cellContainer.addEventListener('click', () => playGame.playRound(i,j));
         gameContainer.append(cellContainer);
       }
     }
   }
+
 
   return { renderDisplay };
 })();
