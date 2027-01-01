@@ -1,10 +1,12 @@
 main {
   display: grid;
   place-items: center;
+  height: 100vh;
 }
 
 .game-container {
-  width: 244px;
+  width: 380px;
+  height: 380px;
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
@@ -14,6 +16,14 @@ main {
   border-color: black;
   border-width: 5px;
   background-color: lightblue;
-  height: 80px;
-  width: 80px;
+  height: 33%;
+  width: 32.8%;
+  cursor: pointer;
 }
+
+@media (min-width:400px) {
+.game-container {
+  width: 400px;
+  height: 400px;
+  gap: 2px;
+}}
